@@ -1,21 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Orca Chat v4.1 Platinum</title>
-    
+
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
     <div id="chat-root" class="opacity-0 pointer-events-none">
-        
+
         <!-- POSICIONADO ACIMA DOS CONTROLES (IMAGE 2) -->
         <div id="message-list" class="no-scrollbar">
             <!-- As mensagens entram aqui via JS -->
@@ -23,14 +25,15 @@
 
         <!-- CONTROLES DE ENTRADA -->
         <div class="chat-controls">
-            
+
             <div class="input-row">
-                <input type="text" id="chat-input" placeholder="O que você está pensando?" maxlength="200" autocomplete="off">
+                <input type="text" id="chat-input" placeholder="O que você está pensando?" maxlength="200"
+                    autocomplete="off">
                 <button id="btn-send" onclick="sendMessage()"><i data-lucide="send"></i></button>
             </div>
-            
+
             <div class="channel-buttons">
-                <button class="chan-btn active" data-chan="local" onclick="selectChannel(this, 'local')">OCC</button>
+                <button class="chan-btn active" data-chan="local" onclick="selectChannel(this, 'local')">LOCAL</button>
                 <button class="chan-btn" data-chan="global" onclick="selectChannel(this, 'global')">GLOBAL</button>
                 <button class="chan-btn" data-chan="staff" onclick="selectChannel(this, 'staff')">STAFF</button>
                 <button class="chan-btn" data-chan="policia" onclick="selectChannel(this, 'policia')">PM</button>
@@ -48,4 +51,5 @@
     <script src="script.js"></script>
     <script>lucide.createIcons();</script>
 </body>
+
 </html>

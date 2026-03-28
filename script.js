@@ -2,12 +2,10 @@
    ORCA CHAT v4.1: MOTOR DE MENSAGENS & HANDSHAKE PLATINUM
    ------------------------------------------------------------------- */
 
-// 🛡️ FIX: Nome do recurso definido uma única vez (Fim da recursão infinita)
 const resourceName = window.GetParentResourceName ? window.GetParentResourceName() : 'orca_chat';
 let currentChannel = 'local';
 
 $(document).ready(function() {
-    // GATILHOS DE ENTRADA (ESTILO IMAGE 2)
     document.addEventListener('keyup', (e) => {
         if (e.key === "Escape") closeChat();
     });
@@ -19,7 +17,6 @@ $(document).ready(function() {
         });
     }
 
-    // Switch Channels
     window.selectChannel = function(element, chan) {
         $('.chan-btn').removeClass('active');
         $(element).addClass('active');
@@ -28,7 +25,6 @@ $(document).ready(function() {
         $('#chat-input').focus();
     };
 
-    // Handle NUI Messages
     window.addEventListener('message', function(event) {
         const item = event.data;
 
@@ -42,7 +38,6 @@ $(document).ready(function() {
         }
 
         if (item.action === "showAlert") {
-            // Lógica de Alertas (Aviso STAFF ou PD)
             showAlertMessage(item);
         }
     });
@@ -50,12 +45,9 @@ $(document).ready(function() {
 
 function addMessageToFeed(data) {
     const list = $('#message-list');
-    
-    // Classe Dinâmica baseada no Canal (Image 2 Style)
     const channelClass = `msg-${data.channel}`; 
     const channelTag = data.channel.toUpperCase();
 
-    // Injeção de Bloco Sólido com ID e Autor (Image 2)
     const html = `
         <div class="msg-block ${channelClass}">
             <b>[${channelTag}]</b> 
@@ -66,8 +58,6 @@ function addMessageToFeed(data) {
     `;
 
     list.append(html);
-    
-    // Scroll Automático de Elite
     list.scrollTop(list.prop("scrollHeight"));
     if (list.children().length > 50) list.children().first().remove();
 }
@@ -77,27 +67,18 @@ const sendMessage = () => {
     if (!input) return;
 
     const msg = input.value.trim();
-    
     if (msg.length > 0) {
-        // Envio POST Seguro
         fetch(`https://${resourceName}/sendMessage`, {
             method: 'POST',
-            body: JSON.stringify({
-                channel: currentChannel || 'local',
-                message: msg
-            })
+            body: JSON.stringify({ channel: currentChannel || 'local', message: msg })
         }).catch(() => {});
-        
-        // 🚀 FIX: Limpeza do Buffer ANTES do fechamento
         input.value = ''; 
     }
-    closeChat(); // Fecha a interface após o envio
+    closeChat();
 };
 
 function closeChat() {
     $('#chat-root').removeClass('active').addClass('pointer-events-none opacity-0');
-    
-    // Notificação ao Lua para liberar NUI Focus (Fim do travamento v4.1)
     fetch(`https://${resourceName}/closeChat`, {
         method: 'POST',
         body: JSON.stringify({})
@@ -107,7 +88,7 @@ function closeChat() {
 function showAlertMessage(d) {
     const id = 'alert-' + Math.floor(Math.random() * 10000);
     
-    // Template Clean v1.1: Ícone + Título + Mensagem
+    // Injeção Nexus v4.5: Estrutura purificada
     const htmlElement = `
         <div class="alert-staff" id="${id}">
             <div class="staff-icon">
@@ -119,10 +100,12 @@ function showAlertMessage(d) {
             </div>
         </div>`;
 
-    $('#alert-layer').append(htmlElement);
-    if (window.lucide) window.lucide.createIcons(); // Ativa os ícones
+    const layer = $('#alert-layer');
+    if (layer.children().length > 3) layer.children().first().remove();
+
+    layer.append(htmlElement);
+    if (window.lucide) window.lucide.createIcons();
     
-    // Tempo de exibição de 10 segundos
     setTimeout(() => { 
         $(`#${id}`).fadeOut(1000, function() { $(this).remove(); }); 
     }, 10000);
