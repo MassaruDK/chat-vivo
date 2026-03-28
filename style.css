@@ -1,0 +1,144 @@
+/* -------------------------------------------------------------------
+   ORCA CHAT v2.0 - BLOCK SYSTEM (IMAGE 2 REPLICA)
+   ------------------------------------------------------------------- */
+
+:root {
+    --accent: #a32727; /* Red Accent Item (Image 2) */
+    --dark-grey: #2e2e2e;
+    --green-solid: #27a361;
+    --blue-dark: #1e3144;
+}
+
+* { box-sizing: border-box; transition: all 0.2s; }
+
+html, body {
+    background: transparent !important; /* 🛡️ ANTI BLACK BOX FIX */
+    overflow: hidden; width: 100vw; height: 100vh;
+    font-family: 'Outfit', sans-serif;
+}
+
+#chat-root {
+    position: absolute;
+    bottom: 20%; left: 2%; /* Positioned above minimap */
+    width: 65vh; display: flex; flex-direction: column; gap: 0.8vh;
+    opacity: 0; transform: translateY(5vh);
+    pointer-events: none; transition: 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+#chat-root.active {
+    opacity: 1; transform: translateY(0);
+    pointer-events: all;
+}
+
+/* 📜 MESSAGE FEED (BLOCK CARDS) */
+#message-list {
+    display: flex; flex-direction: column; gap: 0.8vh;
+    max-height: 28vh; overflow: hidden;
+    mask-image: linear-gradient(to top, black 80%, transparent 100%);
+}
+
+.msg-block {
+    width: 100%; padding: 1.2vh 1.8vh;
+    border-radius: 0.4vh; font-size: 1.35vh;
+    color: #fff; font-weight: 500;
+    animation: slideIn 0.2s ease-out;
+    box-shadow: 0 0.4vh 1vh rgba(0,0,0,0.15);
+}
+
+.msg-block b { font-weight: 900; margin-right: 0.8vh; text-transform: uppercase; letter-spacing: 0.05vh; }
+
+/* CHANNEL COLORIES (IMAGE 2) */
+.channel-global, .channel-staff { background: var(--green-solid) !important; }
+.channel-local, .channel-policia { background: var(--blue-dark) !important; }
+.channel-ems { background: #714197 !important; } /* Paramedic Purple */
+.channel-mecanico { background: #ca8a04 !important; }
+
+/* ✍️ INPUT ENGINE (REPLICA IMAGE 2) */
+.chat-controls {
+    display: flex; flex-direction: column; gap: 0.8vh; margin-top: 0.8vh;
+}
+
+.input-row { display: flex; gap: 0.5vh; align-items: center; }
+
+#chat-input {
+    flex-grow: 1; background: rgba(30, 30, 30, 0.95);
+    border: none; padding: 1.5vh 2.2vh; border-radius: 0.4vh;
+    color: #fff; font-size: 1.45vh; outline: none;
+    font-weight: 400;
+}
+
+#btn-send {
+    width: 4.8vh; height: 4.8vh; background: var(--accent);
+    border: none; border-radius: 0.4vh; color: #fff;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+
+#btn-send i { width: 2.2vh; height: 2.2vh; }
+
+/* 🕹️ SHORTCUT CHANNEL BUTTONS (IMAGE 2) */
+.channel-buttons {
+    display: flex; gap: 0.5vh; padding-left: 0.2vh;
+}
+
+.chan-btn {
+    padding: 0.8vh 2.5vh; background: var(--dark-grey);
+    border: none; border-radius: 0.4vh; color: #fff;
+    font-size: 1vh; font-weight: 950; cursor: pointer;
+    text-transform: uppercase; transition: background 0.2s;
+}
+
+.chan-btn.active {
+    background: var(--accent);
+}
+
+.no-scrollbar::-webkit-scrollbar { width: 0; }
+
+@keyframes slideIn { from { opacity: 0; transform: translateX(-2vh); } to { opacity: 1; transform: translateX(0); } }
+
+/* -------------------------------------------------------------------
+   ELITE ANNOUNCEMENTS (IMAGE 1 & 2 REPLICA)
+   ------------------------------------------------------------------- */
+
+#alert-layer {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+}
+
+/* AVISO STAFF (IMAGE 1 - NEXUS STYLE) */
+.alert-staff {
+    position: absolute; top: 3.5vh; left: 50%; transform: translateX(-50%);
+    width: 68vh; background: #f5ab35; border-radius: 1.2vh; padding: 2.5vh 3.5vh;
+    display: flex; align-items: flex-start; gap: 2.5vh;
+    box-shadow: 0 3vh 8vh rgba(0,0,0,0.5); animation: fadeInDown 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.staff-icon { font-size: 3.2vh; color: #000; margin-top: 0.5vh; display: flex; align-items: center; }
+.staff-content strong { font-size: 1.8vh; font-weight: 900; color: #000; display: block; margin-bottom: 0.5vh; text-transform: uppercase; }
+.staff-content strong span { padding: 0.2vh 0.8vh; background: #fff; border-radius: 0.4vh; margin: 0 0.5vh; }
+.staff-content p { font-size: 1.7vh; font-weight: 400; color: #000; line-height: 1.3; margin: 0; }
+
+/* AVISO POLICIAL (IMAGE 2 - PD STYLE) */
+.alert-police {
+    position: absolute; top: 18%; right: 3%;
+    width: 58vh; background: rgba(30, 31, 36, 0.98); border-radius: 0.4vh;
+    padding: 3.5vh 3vh; animation: fadeInRight 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    box-shadow: 0 4vh 10vh rgba(0,0,0,0.8);
+}
+
+.police-badge {
+    position: absolute; top: -1.8vh; right: 1.5vh; background: #a32727;
+    padding: 1.2vh 3vh; font-size: 1.1vh; font-weight: 950;
+    color: #fff; border-radius: 1.2vh; box-shadow: 0 1vh 3vh rgba(163, 39, 39, 0.4);
+}
+
+.police-msg { font-size: 1.55vh; color: #ccc; font-weight: 500; line-height: 1.6; text-align: right; }
+.police-footer { font-size: 1.1vh; color: rgba(255,255,255,0.4); margin-top: 3vh; text-align: right; letter-spacing: 0.05vh; }
+.police-footer b { color: #fff; font-weight: 900; }
+
+/* Red decorative line Image 2 */
+.alert-police::after {
+    content: ''; position: absolute; bottom: 1vh; right: 2vh;
+    width: 25vh; height: 0.3vh; background: #a32727; border-radius: 999vh;
+}
+
+@keyframes fadeInDown { from { opacity: 0; transform: translate(-50%, -8vh); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes fadeInRight { from { opacity: 0; transform: translateX(10vh); } to { opacity: 1; transform: translateX(0); } }
