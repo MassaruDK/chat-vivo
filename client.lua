@@ -44,7 +44,13 @@ end)
 -- 🛡️ Recebimento e Roteamento de Mensagem
 RegisterNUICallback("sendMessage", function(data, cb)
     if data and data.message and #data.message > 0 then
-        TriggerServerEvent("orca_chat:sendMessage", data.channel, data.message)
+        -- [ REPAIR v4.4 PLATINUM: NATIVE COMMAND INTERCEPTOR ]
+        if string.sub(data.message, 1, 1) == "/" then
+            ExecuteCommand(string.sub(data.message, 2)) -- Executa sem a barra no jogo
+        else
+            -- 🛰️ Envio para o Roteador vRP
+            TriggerServerEvent("orca_chat:sendMessage", data.channel, data.message)
+        end
     end
-    cb("ok")                            -- Encerra a requisição pendente no JS
+    cb("ok") -- Handshake OBRIGATÓRIO (Destravamento de Focus)
 end)

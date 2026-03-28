@@ -72,14 +72,14 @@ function addMessageToFeed(data) {
     if (list.children().length > 50) list.children().first().remove();
 }
 
-function sendMessage() {
+const sendMessage = () => {
     const input = document.getElementById('chat-input');
     if (!input) return;
 
     const msg = input.value.trim();
     
     if (msg.length > 0) {
-        // Envio POST sem converter para JSON (Fim do travamento v4.1)
+        // Envio POST Seguro
         fetch(`https://${resourceName}/sendMessage`, {
             method: 'POST',
             body: JSON.stringify({
@@ -88,10 +88,11 @@ function sendMessage() {
             })
         }).catch(() => {});
         
-        input.value = ''; // Limpeza instantânea
+        // 🚀 FIX: Limpeza do Buffer ANTES do fechamento
+        input.value = ''; 
     }
-    closeChat();
-}
+    closeChat(); // Fecha a interface após o envio
+};
 
 function closeChat() {
     $('#chat-root').removeClass('active').addClass('pointer-events-none opacity-0');
@@ -105,15 +106,24 @@ function closeChat() {
 
 function showAlertMessage(d) {
     const id = 'alert-' + Math.floor(Math.random() * 10000);
-    let htmlElement = '';
-
-    if (d.type === 'staff') {
-        htmlElement = `<div class="alert-staff" id="${id}"><div class="staff-icon"><i data-lucide="triangle-alert"></i></div><div class="staff-content"><strong>Aviso ao servidor: <span>ORCA RP</span></strong><p>${d.message}</p></div></div>`;
-    } else if (d.type === 'police') {
-        htmlElement = `<div class="alert-police" id="${id}"><div class="police-badge">Perímetro fechado</div><p class="police-msg">${d.message}</p><div class="police-footer">Enviado por: <b>${d.sender}</b></div></div>`;
-    }
+    
+    // Template Clean v1.1: Ícone + Título + Mensagem
+    const htmlElement = `
+        <div class="alert-staff" id="${id}">
+            <div class="staff-icon">
+                <i data-lucide="bell-ring"></i>
+            </div>
+            <div class="staff-content">
+                <div class="staff-title">Aviso ao servidor: <b>ORCA RP</b></div>
+                <div class="staff-message">${d.message}</div>
+            </div>
+        </div>`;
 
     $('#alert-layer').append(htmlElement);
-    if (window.lucide) window.lucide.createIcons();
-    setTimeout(() => { $(`#${id}`).fadeOut(800, function() { $(this).remove(); }); }, 12000);
+    if (window.lucide) window.lucide.createIcons(); // Ativa os ícones
+    
+    // Tempo de exibição de 10 segundos
+    setTimeout(() => { 
+        $(`#${id}`).fadeOut(1000, function() { $(this).remove(); }); 
+    }, 10000);
 }

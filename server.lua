@@ -43,10 +43,31 @@ AddEventHandler("orca_chat:sendMessage", function(channel, message)
     -- Roteamento Físico
     if channel == "global" or channel == "local" then
         TriggerClientEvent("orca_chat:receiveMessage", -1, chatData)
+    elseif channel == "staff" then
+        if vRP.hasPermission(user_id, "staff.permissao") then
+            -- [ REPAIR v4.2 PLATINUM: STAFF ROUTING ENGINE ]
+            local players = vRP.getUsersByPermission("staff.permissao")
+            for user_id_staff, _ in pairs(players) do
+                local pSource = vRP.getUserSource(parseInt(user_id_staff))
+                if pSource then
+                    TriggerClientEvent("orca_chat:addMessage", pSource, {
+                        channel = "staff", 
+                        sender = playerName, 
+                        msg = message, 
+                        user_id = user_id 
+                    })
+                end
+            end
+        end
+    -- Roteamento de Permissão (v4.4 Fix)
     else
         local players = vRP.getUsersByPermission(channels[channel])
-        for _, pSource in pairs(players) do
-            TriggerClientEvent("orca_chat:receiveMessage", pSource, chatData)
+        for user_id_target, _ in pairs(players) do
+            -- 🛠️ FIX: Converte UserID em Source ID (sessão ativa)
+            local pSource = vRP.getUserSource(tonumber(user_id_target))
+            if pSource then
+                TriggerClientEvent("orca_chat:receiveMessage", pSource, chatData)
+            end
         end
     end
     
