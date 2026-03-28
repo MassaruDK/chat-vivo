@@ -3,31 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Orca Chat v2.0 Elite</title>
+    <title>Orca Chat v4.1 Platinum</title>
+    
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <!-- Style -->
-    <link rel="stylesheet" href="style.css">
-    <!-- JS Dependencies -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <!-- CHAT CONTAINER (LOWER LEFT - RECENT MESSAGES BOTTOM) -->
+
     <div id="chat-root" class="opacity-0 pointer-events-none">
         
-        <!-- MESSAGE LIST (BLOCK CARDS) -->
+        <!-- POSICIONADO ACIMA DOS CONTROLES (IMAGE 2) -->
         <div id="message-list" class="no-scrollbar">
-            <!-- Messages go here from JS -->
+            <!-- As mensagens entram aqui via JS -->
         </div>
 
-        <!-- INPUT CONTROLS (IMAGE 2 STYLE) -->
+        <!-- CONTROLES DE ENTRADA -->
         <div class="chat-controls">
             
             <div class="input-row">
                 <input type="text" id="chat-input" placeholder="O que você está pensando?" maxlength="200" autocomplete="off">
-                <button id="btn-send" onclick="enviarMensagem()"><i data-lucide="send"></i></button>
+                <button id="btn-send" onclick="sendMessage()"><i data-lucide="send"></i></button>
             </div>
             
             <div class="channel-buttons">
@@ -43,7 +42,7 @@
 
     </div>
 
-    <!-- ALERT LAYER (GLOBAL ANNOUNCEMENTS) -->
+    <!-- LAYER DE ANÚNCIOS (SEM INTERFERIR NO CHAT) -->
     <div id="alert-layer"></div>
 
     <script src="script.js"></script>

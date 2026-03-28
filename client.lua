@@ -31,21 +31,20 @@ AddEventHandler("orca_chat:announce", function(type, msg, sender)
     SendNUIMessage({ action = "showAlert", type = type, message = msg, sender = sender })
 end)
 
--- [ HANDSHAKE v3.0 PLATINUM - NUI CALLBACKS ]
+-- [ STABILIZATION v3.2 PLATINUM: NUI FOCUS RECOVERY ]
 
--- 🛡️ Destravamento de Focus (Escape/Fechar)
+-- 🛡️ Prioridade Máxima: Destravar o Personagem
 RegisterNUICallback("closeChat", function(data, cb)
-    SetNuiFocus(false, false)           -- Libera mouse e teclado
-    SetNuiFocusKeepInput(false)         -- Desativa entrada residual
-    chatOpen = false                    -- Reseta o estado local
-    cb("ok")                             -- Resposta obrigatória ao Handshake
+    SetNuiFocus(false, false)           -- Executado imediatamente (Garantia de Focus)
+    SetNuiFocusKeepInput(false)         
+    chatOpen = false                    
+    cb("ok")                            -- Encerra a requisição pendente no JS
 end)
 
 -- 🛡️ Recebimento e Roteamento de Mensagem
 RegisterNUICallback("sendMessage", function(data, cb)
     if data and data.message and #data.message > 0 then
-        -- Encaminha para o server.lua com canal ativo
         TriggerServerEvent("orca_chat:sendMessage", data.channel, data.message)
     end
-    cb("ok")                             -- Resposta obrigatória ao Handshake
+    cb("ok")                            -- Encerra a requisição pendente no JS
 end)
